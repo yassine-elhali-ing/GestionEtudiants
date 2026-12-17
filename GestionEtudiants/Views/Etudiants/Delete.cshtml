@@ -1,0 +1,45 @@
+﻿@model GestionEtudiants.Models.Etudiant
+
+@{
+    ViewData["Title"] = "Supprimer un étudiant";
+}
+
+<h1>Supprimer un étudiant</h1>
+
+<div class="alert alert-danger">
+    Êtes-vous sûr de vouloir supprimer cet étudiant ?
+</div>
+
+<hr />
+
+<dl class="row">
+    <dt class="col-sm-3">Id</dt>
+    <dd class="col-sm-9">@Model.Id</dd>
+
+    <dt class="col-sm-3">Nom</dt>
+    <dd class="col-sm-9">@Model.Nom</dd>
+
+    <dt class="col-sm-3">Prénom</dt>
+    <dd class="col-sm-9">@Model.Prenom</dd>
+
+    <dt class="col-sm-3">Âge</dt>
+    <dd class="col-sm-9">@Model.Age</dd>
+
+    <dt class="col-sm-3">Email</dt>
+    <dd class="col-sm-9">@Model.Email</dd>
+</dl>
+
+<form asp-action="Delete"
+      asp-route-id="@Model.Id"
+      method="post">
+
+    <input type="hidden" asp-for="Id" />
+
+    <button type="submit" class="btn btn-danger">
+        Confirmer la suppression
+    </button>
+
+    <a asp-action="Index" class="btn btn-secondary">
+        Annuler
+    </a>
+</form>

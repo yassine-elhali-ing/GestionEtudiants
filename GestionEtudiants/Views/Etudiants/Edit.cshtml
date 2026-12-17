@@ -1,0 +1,78 @@
+﻿@model GestionEtudiants.Models.Etudiant
+
+@{
+    ViewData["Title"] = "Modifier un étudiant";
+}
+
+<h1>Modifier un étudiant</h1>
+
+<hr />
+
+<div class="row">
+    <div class="col-md-6">
+
+        <form asp-action="Edit"
+              asp-route-id="@Model.Id"
+              method="post">
+
+            <input type="hidden" asp-for="Id" />
+
+            <div asp-validation-summary="ModelOnly"
+                 class="text-danger"></div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Nom" class="form-label"></label>
+
+                <input asp-for="Nom" class="form-control" />
+
+                <span asp-validation-for="Nom"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Prenom" class="form-label"></label>
+
+                <input asp-for="Prenom" class="form-control" />
+
+                <span asp-validation-for="Prenom"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Age" class="form-label"></label>
+
+                <input asp-for="Age"
+                       type="number"
+                       class="form-control" />
+
+                <span asp-validation-for="Age"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Email" class="form-label"></label>
+
+                <input asp-for="Email"
+                       type="email"
+                       class="form-control" />
+
+                <span asp-validation-for="Email"
+                      class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                Enregistrer les modifications
+            </button>
+
+            <a asp-action="Index" class="btn btn-secondary">
+                Retour
+            </a>
+
+        </form>
+
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

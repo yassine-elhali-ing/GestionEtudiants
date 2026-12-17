@@ -1,0 +1,71 @@
+﻿@model GestionEtudiants.Models.Etudiant
+
+@{
+    ViewData["Title"] = "Ajouter un étudiant";
+}
+
+<div class="container mt-4">
+
+    <h1>Ajouter un étudiant</h1>
+    <hr />
+
+    <div class="row">
+        <div class="col-md-6">
+
+            <form asp-action="Create" method="post">
+
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger"></div>
+
+                <div class="mb-3">
+                    <label asp-for="Nom" class="form-label"></label>
+                    <input asp-for="Nom" class="form-control"
+                           placeholder="Saisir le nom" />
+                    <span asp-validation-for="Nom"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Prenom" class="form-label"></label>
+                    <input asp-for="Prenom" class="form-control"
+                           placeholder="Saisir le prénom" />
+                    <span asp-validation-for="Prenom"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Age" class="form-label"></label>
+                    <input asp-for="Age" type="number"
+                           class="form-control"
+                           placeholder="Saisir l'âge" />
+                    <span asp-validation-for="Age"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label"></label>
+                    <input asp-for="Email" type="email"
+                           class="form-control"
+                           placeholder="exemple@email.com" />
+                    <span asp-validation-for="Email"
+                          class="text-danger"></span>
+                </div>
+
+                <button type="submit" class="btn btn-success">
+                    Enregistrer
+                </button>
+
+                <a asp-action="Index" class="btn btn-secondary">
+                    Retour
+                </a>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
