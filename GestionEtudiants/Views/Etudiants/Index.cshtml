@@ -1,0 +1,111 @@
+﻿@model IEnumerable<GestionEtudiants.Models.Etudiant>
+
+@{
+    ViewData["Title"] = "Liste des étudiants";
+    var searchString = ViewData["SearchString"] as string ?? "";
+}
+
+<div class="container mt-4">
+
+    <h1 class="mb-4">Gestion des étudiants</h1>
+
+    <hr />
+
+    <!-- Recherche -->
+    <div class="row mb-3">
+        <div class="col-md-8">
+            <form asp-action="Index" method="get" class="d-flex gap-2">
+
+                <input type="text"
+                       name="searchString"
+                       value="@searchString"
+                       class="form-control"
+                       placeholder="Rechercher par nom, prénom ou email..." />
+
+                <button type="submit" class="btn btn-primary">
+                    Rechercher
+                </button>
+
+                <a asp-action="Index" class="btn btn-secondary">
+                    Réinitialiser
+                </a>
+
+            </form>
+        </div>
+    </div>
+
+    <!-- Bouton Ajouter -->
+    <div class="mb-3">
+        <a asp-action="Create" class="btn btn-success">
+            + Ajouter un étudiant
+        </a>
+    </div>
+
+    <!-- Liste des étudiants -->
+    @if (Model.Any())
+    {
+        <div class="table-responsive">
+
+            <table class="table table-bordered table-striped table-hover">
+
+                <thead class="table-dark">
+                    <tr>
+                        <th>Id</th>
+                        <th>Nom</th>
+                        <th>Prénom</th>
+                        <th>Âge</th>
+                        <th>Email</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @foreach (var etudiant in Model)
+                    {
+                        <tr>
+                            <td>@etudiant.Id</td>
+                            <td>@etudiant.Nom</td>
+                            <td>@etudiant.Prenom</td>
+                            <td>@etudiant.Age</td>
+                            <td>@etudiant.Email</td>
+
+                            <td>
+                                <!-- Modifier -->
+                                <a asp-action="Edit"
+                                   asp-route-id="@etudiant.Id"
+                                   class="btn btn-warning btn-sm">
+                                    Modifier
+                                </a>
+
+                                <!-- Supprimer -->
+                                <a asp-action="Delete"
+                                   asp-route-id="@etudiant.Id"
+                                   class="btn btn-danger btn-sm">
+                                    Supprimer
+                                </a>
+                            </td>
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info">
+            @if (!string.IsNullOrWhiteSpace(searchString))
+            {
+                <span>Aucun étudiant trouvé pour cette recherche.</span>
+            }
+            else
+            {
+                <span>Aucun étudiant enregistré pour le moment.</span>
+            }
+        </div>
+    }
+
+</div>
